@@ -1,0 +1,10 @@
+[
+    {
+        "libname": "index",
+        "libtype": "js",
+        "location": "/app",
+        "modules": [
+            "mc"
+        ]
+    }
+]

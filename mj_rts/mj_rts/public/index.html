@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Socket.IO chat</title>
+    <style>
+        body {
+            margin: 0;
+            padding-bottom: 3rem;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        #form {
+            background: rgba(0, 0, 0, 0.15);
+            padding: 0.25rem;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            display: flex;
+            height: 3rem;
+            box-sizing: border-box;
+            backdrop-filter: blur(10px);
+        }
+
+        #input {
+            border: none;
+            padding: 0 1rem;
+            flex-grow: 1;
+            border-radius: 2rem;
+            margin: 0.25rem;
+        }
+
+        #input:focus {
+            outline: none;
+        }
+
+        #form>button {
+            background: #333;
+            border: none;
+            padding: 0 1rem;
+            margin: 0.25rem;
+            border-radius: 3px;
+            outline: none;
+            color: #fff;
+        }
+
+        /* main console messages */
+        #messages {
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+            width:70%;
+        }
+
+        #messages>li {
+            padding: 0.5rem 1rem;
+        }
+
+        #messages>li:nth-child(odd) {
+            background: #efefef;
+        }
+
+        /**/
+        .side_bar {
+            background:gray;
+            width:30%;
+            margin: 0;
+            padding: 0;
+        }
+
+        .side_input {
+            font-size:24px;
+            border: none;
+            padding: 0 1rem;
+            flex-grow: 1;
+            border-radius: 2rem;
+            margin: 0.25rem;
+            height:40px;
+            width:200px;
+        }
+
+        .side_input:focus {
+            outline: none;
+        }
+
+        .side_button {
+            background: #333;
+            border: none;
+            padding: 0 1rem;
+            margin: 0.25rem;
+            border-radius: 3px;
+            outline: none;
+            color: #fff;
+            height:30px;
+            cursor:pointer;
+        }
+
+        .buttom_bar {
+            background: rgba(0, 0, 0, 0.15);
+            padding: 0.25rem;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            display: flex;
+            height: 3rem;
+            box-sizing: border-box;
+            backdrop-filter: blur(10px);
+        }
+    </style>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+        window.moroAsyncInit = function () {
+            console.log("moro asyn");
+
+            //--- moro init ---
+            moro.initlib({
+                app: "wakana_01",
+                version: "1.5",
+                account: "takky",
+                owlib: "/config/owlib.json",
+                userlib: ["/config/index.json"],
+                funcinit: { scope: window, func: window.moroMain }
+            });
+        };
+
+        window.moroMain = function () {
+            console.log("moro Main")
+            var mc = new maincontroller();
+            mc.render();
+        };
+
+        (function (d, id) {
+            var sdkjs;
+            var funcjs = d.getElementsByTagName('script')[0];
+            if (d.getElementById(id)) { return; }
+            sdkjs = d.createElement('script');
+            sdkjs.id = id;
+            sdkjs.src = "/sdk/sdk.js";
+            sdkjs.onload = function () { window.moroAsyncInit.apply(window, []); };
+            funcjs.parentNode.insertBefore(sdkjs, funcjs);
+        }(document, "moro-sdk"));
+    </script>
+
+</head>
+
+
+<body>
+    <div>
+        <ul id="messages" style="float:left;"></ul>
+        <div class="side_bar" style="float:right;height:700px;">
+            <h1>User</h1><br/>
+
+            <div style="display:inline-block;">
+                <span>UMT_ID</span><input id="umt_id" autocomplete="off" class="side_input" />
+            </div>
+            <div style="display:inline-block;">
+                <span>CA_NAME</span><input id="ca_name" autocomplete="off" class="side_input"/>
+            </div>
+            <button class="side_button" id="register" >Register</button> <br/>
+            <button class="side_button" id="unregister">Unregister</button> <br />
+            <button class="side_button" id="be_server" >Be Server</button> <br />
+            <button class="side_button" id="be_client" >Be Client</button> <br />
+            <button class="side_button" id="leave">Leave</button> <br />
+
+            <button class="side_button" id="get_server">Get All Server</button> <br />
+            <button class="side_button" id="get_client">Get All Client</button> <br />
+
+
+            <div style="background:red;">
+                <ul id="playerlist" ></ul>
+            </div>
+        </div>
+        <div style="clear:both;"></div>
+    </div>
+
+    <div class="buttom_bar">
+        <input id="input" autocomplete="off" /><button id="chat">Send</button>
+    </div>
+
+</body>
+
+</html>

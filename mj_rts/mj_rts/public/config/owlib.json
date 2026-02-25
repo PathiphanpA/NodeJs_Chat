@@ -1,0 +1,7 @@
+[{ "libname":"ess",
+    "libtype":"js",
+    "modules":["mview","delegate"]} ,
+ { "libname":"sys",
+        "libtype":"js",
+        "modules":["msys"]}    
+]
